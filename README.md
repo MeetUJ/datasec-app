@@ -57,10 +57,10 @@ datasec-app/
 
 在 `app` 目录下创建新的文件夹和 `page.tsx` 文件:
 
-```typescript
+```tsx
 // app/about/page.tsx
 export default function About() {
-  return <h1>About Page</h1>
+  return <h1>About Page</h1>;
 }
 ```
 
@@ -71,7 +71,7 @@ export default function About() {
 ```typescript
 // app/api/hello/route.ts
 export async function GET() {
-  return Response.json({ message: 'Hello World' })
+  return Response.json({ message: 'Hello World' });
 }
 ```
 
