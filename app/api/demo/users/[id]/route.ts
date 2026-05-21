@@ -34,9 +34,10 @@ const usersDB = [
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const userId = parseInt(params.id)
+  const { id } = await params;
+  const userId = parseInt(id);
 
   // 验证 ID 是否为有效数字
   if (isNaN(userId)) {

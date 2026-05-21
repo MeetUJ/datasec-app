@@ -39,9 +39,13 @@ datasec-app/
 │       ├── input.tsx        # 输入框组件
 │       └── label.tsx        # 标签组件
 ├── docs/                    # 文档
-│   └── demo1-guide.md       # Demo 1 详细说明文档
+│   ├── demo1-guide.md       # Demo 1 详细说明文档
+│   ├── demo2-guide.md       # Demo 2 API Routes 指南
+│   └── database-setup.md    # 数据库配置指南
 ├── lib/                     # 工具函数
-│   └── utils.ts             # cn() 类名合并函数
+│   ├── utils.ts             # cn() 类名合并函数
+│   ├── db.ts                # 数据库连接配置
+│   └── schema.ts            # 数据库 Schema 定义
 ├── public/                  # 静态资源
 ├── components.json          # shadcn/ui 配置
 ├── tailwind.config.ts       # Tailwind CSS 配置
@@ -61,6 +65,11 @@ datasec-app/
 - **Tailwind CSS**: 3.4.0 - 实用优先的 CSS 框架
 - **shadcn/ui**: 最新 - 基于 Radix UI 的可访问性组件库
 
+### 数据库
+- **Neon PostgreSQL**: Serverless PostgreSQL 数据库
+- **Drizzle ORM**: TypeScript 优先的 ORM
+- **@neondatabase/serverless**: Neon 官方驱动
+
 ### 工具库
 - **class-variance-authority**: 组件变体管理
 - **clsx** & **tailwind-merge**: 类名合并
@@ -76,6 +85,9 @@ datasec-app/
 | `npm run build` | 构建生产版本 |
 | `npm start` | 启动生产服务器 |
 | `npm run lint` | 运行 ESLint 检查 |
+| `npx drizzle-kit generate` | 生成数据库迁移文件 |
+| `npx drizzle-kit push` | 推送 schema 到数据库 |
+| `npx drizzle-kit migrate` | 执行数据库迁移 |
 
 ## 🎯 功能特性
 
@@ -93,10 +105,17 @@ datasec-app/
 
 3. **Demo 页面**
    - `/demo1` - Tailwind CSS vs shadcn/ui 对比展示
+   - `/demo2` - Next.js API Routes + 数据库完整示例
    - 详细注释说明
    - 实际使用示例
 
-4. **开发体验优化**
+4. **数据库集成**
+   - Neon PostgreSQL（Serverless）
+   - Drizzle ORM（类型安全）
+   - 数据库迁移工具
+   - 连接测试和验证
+
+5. **开发体验优化**
    - TypeScript 类型安全
    - Turbopack 快速编译
    - 热模块替换（HMR）
@@ -105,6 +124,8 @@ datasec-app/
 
 - **[Demo 1 指南](docs/demo1-guide.md)** - Tailwind CSS vs shadcn/ui 详细使用说明
 - **[Demo 2 指南](docs/demo2-guide.md)** - Next.js API Routes 完整教程
+- **[数据库配置](docs/database-setup.md)** - Neon PostgreSQL + Drizzle ORM 配置指南
+- **[API 测试](docs/api-testing.md)** - API 端点快速测试指南
 
 ## 🌐 路由
 
