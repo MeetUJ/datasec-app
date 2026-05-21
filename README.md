@@ -103,7 +103,8 @@ datasec-app/
 
 ## 📖 文档
 
-- **[Demo 1 指南](docs/demo1-guide.md)** - 详细的组件使用说明和对比分析
+- **[Demo 1 指南](docs/demo1-guide.md)** - Tailwind CSS vs shadcn/ui 详细使用说明
+- **[Demo 2 指南](docs/demo2-guide.md)** - Next.js API Routes 完整教程
 
 ## 🌐 路由
 
@@ -111,6 +112,7 @@ datasec-app/
 |------|------|
 | `/` | 首页 - 组件快速预览 |
 | `/demo1` | Demo 1 - Tailwind CSS 与 shadcn/ui 完整对比 |
+| `/demo2` | Demo 2 - Next.js API Routes 完整示例 |
 
 ## 🎨 添加更多 shadcn/ui 组件
 

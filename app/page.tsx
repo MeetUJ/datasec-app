@@ -67,11 +67,18 @@ export default function Home() {
         </div>
 
         <div className="mt-8 text-center space-y-4">
-          <Link href="/demo1">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-              🚀 查看 Demo 1：组件展示
-            </Button>
-          </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link href="/demo1">
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                🚀 查看 Demo 1：组件展示
+              </Button>
+            </Link>
+            <Link href="/demo2">
+              <Button size="lg" className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700">
+                🔌 查看 Demo 2：API Routes
+              </Button>
+            </Link>
+          </div>
           <p className="text-slate-400 text-sm">
             Start building by editing{" "}
             <code className="bg-slate-700 px-2 py-1 rounded text-white">app/page.tsx</code>
