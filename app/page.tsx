@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -65,7 +66,12 @@ export default function Home() {
           </Card>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center space-y-4">
+          <Link href="/demo1">
+            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+              🚀 查看 Demo 1：组件展示
+            </Button>
+          </Link>
           <p className="text-slate-400 text-sm">
             Start building by editing{" "}
             <code className="bg-slate-700 px-2 py-1 rounded text-white">app/page.tsx</code>
