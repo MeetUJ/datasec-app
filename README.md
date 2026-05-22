@@ -1,15 +1,37 @@
-# DataSec App - Next.js + Tailwind CSS + shadcn/ui
+# DataSec App - 数据安全管理平台
 
-一个基于 Next.js 16、TypeScript、Tailwind CSS 和 shadcn/ui 构建的现代化 Web 应用。
+企业数据资产统一管理，敏感标记、访问行为记录、安全事件跟踪一体化看板。
+
+## 🎯 项目概述
+
+**定位**：实现数据资产管理 + 敏感数据梳理 + 访问行为记录 + 安全事件管理 + 安全态势看板。
+
+**核心功能**：
+- ✅ 数据资产 CRUD + 敏感等级标记
+- ✅ 自动访问行为记录 + CSV 导出
+- ✅ 安全事件管理 + 状态流转
+- ✅ RBAC 权限控制（admin/security_admin/user）
+- ✅ 首页态势看板 + 可视化图表
 
 ## 🚀 快速开始
 
-### 安装依赖
+详细指南请查看 [QUICKSTART.md](./QUICKSTART.md)
+
+### 1. 安装依赖
 ```bash
 npm install
+npm install recharts  # 图表库
 ```
 
-### 启动开发服务器
+### 2. 配置环境变量
+编辑 `.env.local`，配置 Neon 数据库和 Stack Auth。
+
+### 3. 运行数据库迁移
+```bash
+npx drizzle-kit push
+```
+
+### 4. 启动开发服务器
 ```bash
 npm run dev
 ```
@@ -26,114 +48,150 @@ npm start
 
 ```
 datasec-app/
-├── app/                      # Next.js App Router
-│   ├── demo1/               # Demo 1: 组件展示页面
-│   │   └── page.tsx         # Demo 1 主页面
-│   ├── globals.css          # 全局样式（Tailwind CSS）
-│   ├── layout.tsx           # 根布局
-│   └── page.tsx             # 首页
-├── components/              # React 组件
-│   └── ui/                  # shadcn/ui 组件
-│       ├── button.tsx       # 按钮组件
-│       ├── card.tsx         # 卡片组件
-│       ├── input.tsx        # 输入框组件
-│       └── label.tsx        # 标签组件
-├── docs/                    # 文档
-│   ├── demo1-guide.md       # Demo 1 详细说明文档
-│   ├── demo2-guide.md       # Demo 2 API Routes 指南
-│   └── database-setup.md    # 数据库配置指南
-├── lib/                     # 工具函数
-│   ├── utils.ts             # cn() 类名合并函数
-│   ├── db.ts                # 数据库连接配置
-│   └── schema.ts            # 数据库 Schema 定义
-├── public/                  # 静态资源
-├── components.json          # shadcn/ui 配置
-├── tailwind.config.ts       # Tailwind CSS 配置
-├── postcss.config.mjs       # PostCSS 配置
-├── tsconfig.json            # TypeScript 配置
-└── package.json             # 项目依赖
+├── app/
+│   ├── api/                    # API Routes
+│   │   ├── assets/            # 数据资产 API
+│   │   ├── access-logs/       # 访问日志 API
+│   │   ├── auth/              # 认证 API
+│   │   ├── dashboard/         # 态势看板 API
+│   │   ├── security-events/   # 安全事件 API
+│   │   └── user-profiles/     # 用户档案 API
+│   ├── layout.tsx             # 根布局
+│   └── page.tsx               # 首页
+├── components/
+│   ├── ui/                    # shadcn/ui 组件
+│   └── stack-auth-provider.tsx # Stack Auth Provider
+├── lib/
+│   ├── auth.ts                # 权限验证工具
+│   ├── db.ts                  # 数据库连接
+│   ├── schema.ts              # 数据库 Schema
+│   ├── stack-client.ts        # Stack Auth 客户端
+│   └── stack-server.ts        # Stack Auth 服务端
+├── docs/                      # 文档目录
+│   ├── database-schema.md     # 数据库设计
+│   ├── auth-setup.md          # 认证系统配置
+│   ├── api-user-profiles.md   # 用户权限管理 API
+│   ├── api-assets.md          # 数据资产中心 API
+│   ├── api-access-logs.md     # 访问行为记录 API
+│   ├── api-security-events.md # 安全事件中心 API
+│   ├── api-dashboard.md       # 首页态势看板 API
+│   └── PROJECT_SUMMARY.md     # 项目总结
+├── drizzle/                   # 数据库迁移文件
+├── .env.local                 # 环境变量
+├── QUICKSTART.md              # 快速启动指南
+└── README.md                  # 项目说明
 ```
 
 ## 🎨 技术栈
 
 ### 核心框架
-- **Next.js**: 16.2.6 (Turbopack)
+- **Next.js**: 16.2.6 (App Router)
 - **React**: 19.2.6
 - **TypeScript**: 6.0.3
 
-### 样式系统
-- **Tailwind CSS**: 3.4.0 - 实用优先的 CSS 框架
-- **shadcn/ui**: 最新 - 基于 Radix UI 的可访问性组件库
+### UI & 样式
+- **Tailwind CSS**: 3.4.0
+- **shadcn/ui**: 最新
+- **Recharts**: 图表库
 
-### 数据库
-- **Neon PostgreSQL**: Serverless PostgreSQL 数据库
+### 数据库 & ORM
+- **Neon PostgreSQL**: Serverless PostgreSQL
 - **Drizzle ORM**: TypeScript 优先的 ORM
 - **@neondatabase/serverless**: Neon 官方驱动
 
-### 工具库
-- **class-variance-authority**: 组件变体管理
-- **clsx** & **tailwind-merge**: 类名合并
-- **lucide-react**: 图标库
-- **@radix-ui/react-slot**: 可组合组件原语
-- **@radix-ui/react-label**: 无障碍标签组件
+### 认证系统
+- **Neon Auth**: 内置认证服务
+- **Stack Auth SDK**: @stackframe/stack v2.8.95
 
 ## 📦 可用脚本
 
 | 命令 | 描述 |
 |------|------|
-| `npm run dev` | 启动开发服务器（Turbopack） |
+| `npm run dev` | 启动开发服务器 |
 | `npm run build` | 构建生产版本 |
 | `npm start` | 启动生产服务器 |
 | `npm run lint` | 运行 ESLint 检查 |
 | `npx drizzle-kit generate` | 生成数据库迁移文件 |
 | `npx drizzle-kit push` | 推送 schema 到数据库 |
-| `npx drizzle-kit migrate` | 执行数据库迁移 |
 
-## 🎯 功能特性
+## 🎯 核心功能模块
 
-### ✅ 已实现
-1. **完整的 Tailwind CSS 配置**
-   - 自定义主题颜色
-   - CSS 变量支持
-   - 暗色模式支持
+### 1. 认证与权限管理
+- ✅ Neon Auth + Stack Auth SDK 集成
+- ✅ RBAC 角色控制（admin/security_admin/user）
+- ✅ 基于角色的菜单和按钮控制
+- ✅ 前后端双重权限验证
 
-2. **shadcn/ui 组件集成**
-   - Button（多种变体和尺寸）
-   - Card（可组合结构）
-   - Input（增强输入框）
-   - Label（语义化标签）
+### 2. 数据资产中心
+- ✅ 资产 CRUD 操作
+- ✅ 搜索和筛选（按文件名、分类、敏感等级、部门）
+- ✅ 分页查询
+- ✅ 敏感等级标记（高/中/低）
+- ✅ 自动访问日志记录
 
-3. **Demo 页面**
-   - `/demo1` - Tailwind CSS vs shadcn/ui 对比展示
-   - `/demo2` - Next.js API Routes + 数据库完整示例
-   - 详细注释说明
-   - 实际使用示例
+### 3. 访问行为记录
+- ✅ 自动记录所有操作（查看、下载、编辑、删除、上传、标记）
+- ✅ 多维度筛选（用户、操作类型、时间范围）
+- ✅ CSV 格式导出
+- ✅ 关联资产信息
 
-4. **数据库集成**
-   - Neon PostgreSQL（Serverless）
-   - Drizzle ORM（类型安全）
-   - 数据库迁移工具
-   - 连接测试和验证
+### 4. 安全事件中心
+- ✅ 事件 CRUD 操作
+- ✅ 状态流转（待处置 → 处置中 → 已处置 → 已关闭）
+- ✅ 处置说明填写
+- ✅ 按状态和等级筛选
+- ✅ 自动记录处置人和处置时间
 
-5. **开发体验优化**
-   - TypeScript 类型安全
-   - Turbopack 快速编译
-   - 热模块替换（HMR）
+### 5. 首页态势看板
+- ✅ 核心指标统计（资产总数、敏感数据量、今日访问次数、待处置事件）
+- ✅ 敏感等级分布图表（饼图）
+- ✅ 部门资产分布图表（柱状图）
+- ✅ 最新访问记录（5 条）
+- ✅ 最新安全事件（5 条）
 
 ## 📖 文档
 
-- **[Demo 1 指南](docs/demo1-guide.md)** - Tailwind CSS vs shadcn/ui 详细使用说明
-- **[Demo 2 指南](docs/demo2-guide.md)** - Next.js API Routes 完整教程
-- **[数据库配置](docs/database-setup.md)** - Neon PostgreSQL + Drizzle ORM 配置指南
-- **[API 测试](docs/api-testing.md)** - API 端点快速测试指南
+- **[快速启动指南](./QUICKSTART.md)** - 5 分钟快速开始
+- **[项目总结](./docs/PROJECT_SUMMARY.md)** - 完整功能说明和验收清单
+- **[数据库设计](./docs/database-schema.md)** - 表结构和关系定义
+- **[认证系统配置](./docs/auth-setup.md)** - Neon Auth + Stack Auth 集成
+- **[用户权限管理 API](./docs/api-user-profiles.md)** - RBAC 角色控制
+- **[数据资产中心 API](./docs/api-assets.md)** - 资产 CRUD + 敏感等级标记
+- **[访问行为记录 API](./docs/api-access-logs.md)** - 日志查询 + CSV 导出
+- **[安全事件中心 API](./docs/api-security-events.md)** - 事件管理 + 状态流转
+- **[首页态势看板 API](./docs/api-dashboard.md)** - 数据统计 + 可视化图表
 
-## 🌐 路由
+## 🌐 API 路由
 
-| 路径 | 描述 |
-|------|------|
-| `/` | 首页 - 组件快速预览 |
-| `/demo1` | Demo 1 - Tailwind CSS 与 shadcn/ui 完整对比 |
-| `/demo2` | Demo 2 - Next.js API Routes 完整示例 |
+### 认证与用户
+- `GET /api/auth/me` - 获取当前用户信息
+- `GET /api/user-profiles` - 获取所有用户档案（仅管理员）
+- `POST /api/user-profiles` - 创建/更新用户档案（仅管理员）
+- `GET /api/user-profiles/:userId` - 获取单个用户档案
+- `PUT /api/user-profiles/:userId` - 更新用户档案（仅管理员）
+- `DELETE /api/user-profiles/:userId` - 删除用户档案（仅管理员）
+
+### 数据资产
+- `GET /api/assets` - 获取资产列表
+- `POST /api/assets` - 创建新资产
+- `GET /api/assets/:id` - 获取单个资产详情
+- `PUT /api/assets/:id` - 更新资产信息（安全管理员及以上）
+- `DELETE /api/assets/:id` - 删除资产（仅管理员）
+- `POST /api/assets/:id/mark` - 标记敏感等级（安全管理员及以上）
+
+### 访问日志
+- `GET /api/access-logs` - 获取访问日志列表（安全管理员及以上）
+- `POST /api/access-logs` - 导出访问日志为 CSV（安全管理员及以上）
+
+### 安全事件
+- `GET /api/security-events` - 获取安全事件列表（安全管理员及以上）
+- `POST /api/security-events` - 创建新安全事件（安全管理员及以上）
+- `GET /api/security-events/:id` - 获取单个事件详情
+- `PUT /api/security-events/:id` - 更新事件状态和处置说明
+- `DELETE /api/security-events/:id` - 删除事件（仅管理员）
+
+### 态势看板
+- `GET /api/dashboard` - 获取态势看板数据
 
 ## 🎨 添加更多 shadcn/ui 组件
 
@@ -142,8 +200,7 @@ datasec-app/
 npx shadcn@latest add [component-name]
 
 # 常用组件示例
-npx shadcn@latest add dialog
-npx shadcn@latest add dropdown-menu
+npx shadcn@latest add dialog	npx shadcn@latest add dropdown-menu
 npx shadcn@latest add tabs
 npx shadcn@latest add table
 npx shadcn@latest add toast
@@ -154,80 +211,46 @@ npx shadcn@latest add switch
 
 查看所有可用组件：https://ui.shadcn.com/docs/components
 
-## 🔧 配置说明
+## 🔒 安全最佳实践
 
-### Tailwind CSS 配置
-编辑 `tailwind.config.ts` 来自定义主题：
+### 1. 后端权限验证
+所有 API Route 都在后端验证用户权限，不依赖前端隐藏按钮。
 
-```typescript
-theme: {
-  extend: {
-    colors: {
-      // 自定义颜色
-      'custom-blue': '#123456',
-    },
-    spacing: {
-      // 自定义间距
-      '128': '32rem',
-    },
-  },
-}
+### 2. 自动日志记录
+所有敏感操作自动记录到 `access_logs` 表，包括操作用户、时间、IP 地址等。
+
+### 3. 角色层级控制
 ```
-
-### 全局样式
-编辑 `app/globals.css` 修改 CSS 变量：
-
-```css
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  /* ... 更多变量 */
-}
+admin (3) > security_admin (2) > user (1)
 ```
+高角色可以执行低角色的所有操作。
 
-## 💡 最佳实践
+### 4. 数据隔离
+普通用户只能查看和操作自己拥有的资产，无法越权访问他人数据。
 
-### 1. 组件选择
-- **简单样式** → 使用 Tailwind CSS 实用类
-- **复杂交互** → 使用 shadcn/ui 组件
-- **混合使用** → shadcn/ui 组件 + Tailwind CSS 布局类
+## ⚠️ 注意事项
 
-### 2. 代码组织
-- 将复用组件放在 `components/` 目录
-- shadcn/ui 组件统一放在 `components/ui/`
-- 页面组件放在 `app/` 目录下的对应路由
+### Stack Auth 配置
+- 必须在 Neon 控制台启用 Auth 功能
+- 不要修改 `neon_auth.users_sync` 表结构
+- 通过 `user_profiles` 表扩展用户信息
 
-### 3. 样式管理
-- 优先使用 Tailwind CSS 类
-- 复杂样式提取为组件
-- 使用 `cn()` 函数合并条件类
+### 文件上传
+当前实现仅创建资产记录，实际文件上传功能需要额外实现。
 
-## 🐛 常见问题
-
-### Q: 如何切换暗色模式？
-A: 在根元素添加 `dark` 类即可：
-```tsx
-<html className="dark">
-```
-
-### Q: 如何自定义组件样式？
-A: 使用 `className` prop：
-```tsx
-<Button className="bg-custom-color hover:bg-custom-hover">
-  Custom Button
-</Button>
-```
-
-### Q: Tailwind CSS 类不生效？
-A: 确保类名在 `tailwind.config.ts` 的 `content` 路径中被扫描到。
+### 性能优化
+- 为常用查询字段添加索引
+- 使用分页避免一次性加载大量数据
+- 缓存态势看板数据（5-10 分钟）
 
 ## 📚 学习资源
 
 - [Next.js 官方文档](https://nextjs.org/docs)
 - [Tailwind CSS 文档](https://tailwindcss.com/docs)
 - [shadcn/ui 文档](https://ui.shadcn.com)
-- [Radix UI 文档](https://www.radix-ui.com)
-- [TypeScript 文档](https://www.typescriptlang.org/docs)
+- [Drizzle ORM 文档](https://orm.drizzle.team)
+- [Neon 数据库文档](https://neon.tech/docs)
+- [Stack Auth 文档](https://docs.stack-auth.com)
 
 ## 🤝 贡献
 
@@ -239,5 +262,6 @@ ISC
 
 ---
 
-**最后更新**: 2026-05-20  
-**版本**: 1.0.0
+**最后更新**: 2026-05-22  
+**版本**: 1.0.0  
+**状态**: ✅ 核心功能已完成
