@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/permissions';
 import { db } from '@/lib/db';
 import { assets, accessLogs, securityEvents } from '@/lib/schema';
-import { eq, count, desc, gte } from 'drizzle-orm';
+import { eq, count, desc, gte, or } from 'drizzle-orm';
 
 /**
  * 获取态势看板数据
@@ -17,8 +17,12 @@ export async function GET() {
     const totalAssets = await db.$count(assets);
     
     // 敏感数据量（高 + 中敏感）
-    const sensitiveAssets = await db.$count(assets, 
-      eq(assets.sensitivityLevel, 'high').or(eq(assets.sensitivityLevel, 'medium'))
+    const sensitiveAssets = await db.$count(
+      assets,
+      or(
+        eq(assets.sensitivityLevel, 'high'),
+        eq(assets.sensitivityLevel, 'medium')
+      )
     );
     
     // 今日访问次数
