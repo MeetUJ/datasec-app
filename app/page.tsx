@@ -68,19 +68,24 @@ export default function Home() {
 
         <div className="mt-8 text-center space-y-4">
           <div className="flex flex-wrap justify-center gap-4">
+            <Link href="/demos">
+              <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700">
+                📚 查看所有 Demo
+              </Button>
+            </Link>
             <Link href="/demo1">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-                🚀 查看 Demo 1：组件展示
+              <Button size="lg" variant="outline" className="border-blue-600 text-blue-400 hover:bg-blue-600 hover:text-white">
+                🎨 Demo 1：组件展示
               </Button>
             </Link>
             <Link href="/demo2">
-              <Button size="lg" className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700">
-                🔌 查看 Demo 2：API Routes
+              <Button size="lg" variant="outline" className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white">
+                🗄️ Demo 2：数据库集成
               </Button>
             </Link>
             <Link href="/dashboard">
-              <Button size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700">
-                📊 查看 Dashboard：Sidebar 示例
+              <Button size="lg" variant="outline" className="border-orange-600 text-orange-400 hover:bg-orange-600 hover:text-white">
+                📊 Dashboard
               </Button>
             </Link>
           </div>
