@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { users, NewUser } from '@/lib/schema';
+import { users } from '@/lib/schema';
 
 /**
  * GET /api/demo/users-orm
- * 使用 Drizzle ORM 获取用户列表
+ * 使用 Drizzle ORM 获取用户列表（Better Auth 用户表）
  */
 export async function GET() {
   try {
@@ -32,7 +32,7 @@ export async function GET() {
 
 /**
  * POST /api/demo/users-orm
- * 使用 Drizzle ORM 创建新用户
+ * 使用 Drizzle ORM 创建新用户（Better Auth）
  */
 export async function POST(request: Request) {
   try {
@@ -49,12 +49,18 @@ export async function POST(request: Request) {
       );
     }
 
+    // 生成用户 ID（简单示例，生产环境应使用更好的 ID 生成策略）
+    const userId = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
     // 准备新用户数据
-    const newUser: NewUser = {
+    const newUser = {
+      id: userId,
       name: body.name,
       email: body.email,
-      role: body.role || 'user',
-      active: body.active !== undefined ? body.active : true,
+      emailVerified: false,
+      image: body.image || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
     };
 
     // 使用 Drizzle ORM 插入用户
