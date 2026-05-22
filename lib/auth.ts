@@ -22,24 +22,13 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false, // 生产环境建议设为 true
+    minPasswordLength: 6,
   },
   
   // 会话配置
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 天
     updateAge: 60 * 60 * 24, // 每天更新
-  },
-  
-  // 用户配置
-  user: {
-    additionalFields: {
-      role: {
-        type: 'string',
-        required: false,
-        defaultValue: 'user',
-        returned: true,
-      },
-    },
   },
   
   // 安全配置
@@ -52,4 +41,4 @@ export const auth = betterAuth({
  * 导出类型
  */
 export type Session = typeof auth.$Infer.Session;
-export type User = typeof auth.$Infer.User;
+export type User = Session['user'];
