@@ -78,6 +78,11 @@ export default function Home() {
                 🔌 查看 Demo 2：API Routes
               </Button>
             </Link>
+            <Link href="/dashboard">
+              <Button size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700">
+                📊 查看 Dashboard：Sidebar 示例
+              </Button>
+            </Link>
           </div>
           <p className="text-slate-400 text-sm">
             Start building by editing{" "}
