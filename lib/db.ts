@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
+import * as schema from './schema';
 
 // 从环境变量获取数据库连接字符串
 const databaseUrl = process.env.DATABASE_URL;
@@ -11,8 +12,8 @@ if (!databaseUrl) {
 // 创建 Neon SQL 客户端
 export const sql = neon(databaseUrl);
 
-// 创建 Drizzle ORM 实例
-export const db = drizzle(sql);
+// 创建 Drizzle ORM 实例（包含 schema）
+export const db = drizzle(sql, { schema });
 
 /**
  * 测试数据库连接
