@@ -15,13 +15,13 @@ export function Navbar({
   return (
     <nav className="mb-8">
       <Link href={backLink}>
-        <Button variant="ghost" className="text-white hover:bg-slate-700 mb-4">
+        <Button variant="ghost" className="mb-4">
           {backText}
         </Button>
       </Link>
       {title && (
         <div>
-          <h1 className="text-4xl font-bold text-white mb-2">{title}</h1>
+          <h1 className="text-4xl font-bold tracking-tight mb-2">{title}</h1>
         </div>
       )}
     </nav>

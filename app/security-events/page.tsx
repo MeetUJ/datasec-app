@@ -32,6 +32,7 @@ import {
   DialogTrigger 
 } from '@/components/ui/dialog';
 import { Plus, Eye, Edit, Trash2 } from 'lucide-react';
+import { AppShell } from '@/components/admin/app-shell';
 
 const FILTER_ALL = 'all';
 
@@ -302,29 +303,30 @@ export default function SecurityEventsPage() {
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">安全事件中心</h1>
+    <AppShell
+      title="安全事件中心"
+      loading={loading}
+      headerAction={
         <Button onClick={openCreateDialog}>
           <Plus className="mr-2 h-4 w-4" />
           新建事件
         </Button>
-      </div>
-
+      }
+    >
       {/* 筛选区域 */}
-      <Card className="mb-6 bg-slate-800 border-slate-700">
+      <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-white">筛选条件</CardTitle>
+          <CardTitle>筛选条件</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <Label className="text-slate-300">事件状态</Label>
+              <Label>事件状态</Label>
               <Select value={statusFilter} onValueChange={(value) => handleFilterChange('status', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择状态" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部状态</SelectItem>
                   <SelectItem value="pending">待处置</SelectItem>
                   <SelectItem value="processing">处置中</SelectItem>
@@ -335,12 +337,12 @@ export default function SecurityEventsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">严重等级</Label>
+              <Label>严重等级</Label>
               <Select value={severityFilter} onValueChange={(value) => handleFilterChange('severity', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择等级" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部等级</SelectItem>
                   <SelectItem value="critical">严重</SelectItem>
                   <SelectItem value="high">高</SelectItem>
@@ -354,40 +356,40 @@ export default function SecurityEventsPage() {
       </Card>
 
       {/* 安全事件列表 */}
-      <Card className="bg-slate-800 border-slate-700">
+      <Card>
         <CardHeader>
-          <CardTitle className="text-white">安全事件列表</CardTitle>
-          <CardDescription className="text-slate-400">
+          <CardTitle>安全事件列表</CardTitle>
+          <CardDescription className="text-muted-foreground">
             共 {pagination?.total || 0} 个事件，第 {pagination?.page || 1} / {pagination?.totalPages || 1} 页
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">加载中...</p>
+              <p className="text-muted-foreground">加载中...</p>
             </div>
           ) : events.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">暂无安全事件数据</p>
+              <p className="text-muted-foreground">暂无安全事件数据</p>
             </div>
           ) : (
             <>
               <Table>
                 <TableHeader>
-                  <TableRow className="border-slate-700">
-                    <TableHead className="text-slate-300">标题</TableHead>
-                    <TableHead className="text-slate-300">类型</TableHead>
-                    <TableHead className="text-slate-300">严重等级</TableHead>
-                    <TableHead className="text-slate-300">状态</TableHead>
-                    <TableHead className="text-slate-300">创建时间</TableHead>
-                    <TableHead className="text-slate-300">操作</TableHead>
+                  <TableRow>
+                    <TableHead>标题</TableHead>
+                    <TableHead>类型</TableHead>
+                    <TableHead>严重等级</TableHead>
+                    <TableHead>状态</TableHead>
+                    <TableHead>创建时间</TableHead>
+                    <TableHead>操作</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {events.map((event) => (
-                    <TableRow key={event.id} className="border-slate-700">
-                      <TableCell className="font-medium text-white">{event.title}</TableCell>
-                      <TableCell className="text-slate-300">{event.eventType}</TableCell>
+                    <TableRow key={event.id}>
+                      <TableCell className="font-medium">{event.title}</TableCell>
+                      <TableCell>{event.eventType}</TableCell>
                       <TableCell>
                         <Badge variant={getSeverityBadgeColor(event.severityLevel)}>
                           {getSeverityLabel(event.severityLevel)}
@@ -398,7 +400,7 @@ export default function SecurityEventsPage() {
                           {getStatusLabel(event.status)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-slate-300">
+                      <TableCell>
                         {formatDateTime(event.createdAt)}
                       </TableCell>
                       <TableCell>
@@ -426,12 +428,12 @@ export default function SecurityEventsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     上一页
                   </Button>
                   
-                  <span className="flex items-center px-4 py-2 bg-slate-700 rounded-md text-white">
+                  <span className="flex items-center rounded-md border bg-muted px-4 py-2">
                     第 {page} / {pagination.totalPages} 页
                   </span>
                   
@@ -439,7 +441,7 @@ export default function SecurityEventsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === pagination.totalPages}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     下一页
                   </Button>
@@ -452,43 +454,43 @@ export default function SecurityEventsPage() {
 
       {/* 创建事件对话框 */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-        <DialogContent className="bg-slate-800 border-slate-700 text-white">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>创建新安全事件</DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-muted-foreground">
               填写以下信息以创建新的安全事件
             </DialogDescription>
           </DialogHeader>
           
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="title" className="text-right text-slate-300">
+              <Label htmlFor="title"className="text-right">
                 标题
               </Label>
               <Input
                 id="title"
                 value={formData.title}
                 onChange={(e) => setFormData({...formData, title: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 required
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="eventType" className="text-right text-slate-300">
+              <Label htmlFor="eventType"className="text-right">
                 事件类型
               </Label>
               <Input
                 id="eventType"
                 value={formData.eventType}
                 onChange={(e) => setFormData({...formData, eventType: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 required
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="severityLevel" className="text-right text-slate-300">
+              <Label htmlFor="severityLevel"className="text-right">
                 严重等级
               </Label>
               <Select 
@@ -497,10 +499,10 @@ export default function SecurityEventsPage() {
                   setFormData({...formData, severityLevel: value})
                 }
               >
-                <SelectTrigger className="col-span-3 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="col-span-3">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value="critical">严重</SelectItem>
                   <SelectItem value="high">高</SelectItem>
                   <SelectItem value="medium">中</SelectItem>
@@ -510,24 +512,24 @@ export default function SecurityEventsPage() {
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="description" className="text-right text-slate-300">
+              <Label htmlFor="description"className="text-right">
                 描述
               </Label>
               <Textarea
                 id="description"
                 value={formData.description}
                 onChange={(e) => setFormData({...formData, description: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 rows={4}
               />
             </div>
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)} className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
               取消
             </Button>
-            <Button onClick={createEvent} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={createEvent} >
               创建
             </Button>
           </DialogFooter>
@@ -536,10 +538,10 @@ export default function SecurityEventsPage() {
 
       {/* 查看事件详情对话框 */}
       <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
-        <DialogContent className="bg-slate-800 border-slate-700 text-white max-w-3xl">
+        <DialogContent className="max-w-3xl">
           <DialogHeader>
             <DialogTitle>事件详情</DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-muted-foreground">
               {currentEvent?.title}
             </DialogDescription>
           </DialogHeader>
@@ -548,18 +550,18 @@ export default function SecurityEventsPage() {
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-slate-400">事件ID</Label>
-                  <p className="text-white">{currentEvent.id}</p>
+                  <Label className="text-muted-foreground">事件ID</Label>
+                  <p>{currentEvent.id}</p>
                 </div>
                 <div>
-                  <Label className="text-slate-400">事件类型</Label>
-                  <p className="text-white">{currentEvent.eventType}</p>
+                  <Label className="text-muted-foreground">事件类型</Label>
+                  <p>{currentEvent.eventType}</p>
                 </div>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-slate-400">严重等级</Label>
+                  <Label className="text-muted-foreground">严重等级</Label>
                   <div>
                     <Badge variant={getSeverityBadgeColor(currentEvent.severityLevel)}>
                       {getSeverityLabel(currentEvent.severityLevel)}
@@ -567,7 +569,7 @@ export default function SecurityEventsPage() {
                   </div>
                 </div>
                 <div>
-                  <Label className="text-slate-400">状态</Label>
+                  <Label className="text-muted-foreground">状态</Label>
                   <div>
                     <Badge variant={getStatusBadgeColor(currentEvent.status)}>
                       {getStatusLabel(currentEvent.status)}
@@ -577,37 +579,37 @@ export default function SecurityEventsPage() {
               </div>
               
               <div>
-                <Label className="text-slate-400">描述</Label>
-                <p className="text-white mt-1 whitespace-pre-wrap">{currentEvent.description}</p>
+                <Label className="text-muted-foreground">描述</Label>
+                <p className="mt-1 whitespace-pre-wrap">{currentEvent.description}</p>
               </div>
               
               {currentEvent.resolutionNote && (
                 <div>
-                  <Label className="text-slate-400">处置说明</Label>
-                  <p className="text-white mt-1 whitespace-pre-wrap">{currentEvent.resolutionNote}</p>
+                  <Label className="text-muted-foreground">处置说明</Label>
+                  <p className="mt-1 whitespace-pre-wrap">{currentEvent.resolutionNote}</p>
                 </div>
               )}
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-slate-400">创建人</Label>
-                  <p className="text-white">{currentEvent.createdBy}</p>
+                  <Label className="text-muted-foreground">创建人</Label>
+                  <p>{currentEvent.createdBy}</p>
                 </div>
                 <div>
-                  <Label className="text-slate-400">创建时间</Label>
-                  <p className="text-white">{formatDateTime(currentEvent.createdAt)}</p>
+                  <Label className="text-muted-foreground">创建时间</Label>
+                  <p>{formatDateTime(currentEvent.createdAt)}</p>
                 </div>
               </div>
               
               {currentEvent.resolvedBy && (
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label className="text-slate-400">处置人</Label>
-                    <p className="text-white">{currentEvent.resolvedBy}</p>
+                    <Label className="text-muted-foreground">处置人</Label>
+                    <p>{currentEvent.resolvedBy}</p>
                   </div>
                   <div>
-                    <Label className="text-slate-400">处置时间</Label>
-                    <p className="text-white">{currentEvent.resolvedAt ? formatDateTime(currentEvent.resolvedAt) : 'N/A'}</p>
+                    <Label className="text-muted-foreground">处置时间</Label>
+                    <p>{currentEvent.resolvedAt ? formatDateTime(currentEvent.resolvedAt) : 'N/A'}</p>
                   </div>
                 </div>
               )}
@@ -615,7 +617,7 @@ export default function SecurityEventsPage() {
           )}
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsViewDialogOpen(false)} className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+            <Button variant="outline" onClick={() => setIsViewDialogOpen(false)}>
               关闭
             </Button>
           </DialogFooter>
@@ -624,17 +626,17 @@ export default function SecurityEventsPage() {
 
       {/* 编辑事件状态对话框 */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="bg-slate-800 border-slate-700 text-white">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>更新事件状态</DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-muted-foreground">
               修改事件状态和处置说明
             </DialogDescription>
           </DialogHeader>
           
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="status" className="text-right text-slate-300">
+              <Label htmlFor="status"className="text-right">
                 状态
               </Label>
               <Select 
@@ -643,10 +645,10 @@ export default function SecurityEventsPage() {
                   setUpdateData({...updateData, status: value})
                 }
               >
-                <SelectTrigger className="col-span-3 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="col-span-3">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value="pending">待处置</SelectItem>
                   <SelectItem value="processing">处置中</SelectItem>
                   <SelectItem value="resolved">已处置</SelectItem>
@@ -656,14 +658,14 @@ export default function SecurityEventsPage() {
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="resolutionNote" className="text-right text-slate-300">
+              <Label htmlFor="resolutionNote"className="text-right">
                 处置说明
               </Label>
               <Textarea
                 id="resolutionNote"
                 value={updateData.resolutionNote}
                 onChange={(e) => setUpdateData({...updateData, resolutionNote: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 rows={4}
                 placeholder="请输入处置说明..."
               />
@@ -671,15 +673,15 @@ export default function SecurityEventsPage() {
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
               取消
             </Button>
-            <Button onClick={updateEvent} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={updateEvent} >
               保存
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </AppShell>
   );
 }

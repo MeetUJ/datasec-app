@@ -6,23 +6,22 @@ import { Label } from "@/components/ui/label"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-8">
+    <main className="min-h-screen bg-muted/30 p-8">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-white mb-4">
+          <h1 className="text-5xl font-bold tracking-tight mb-4">
             Welcome to DataSec App
           </h1>
-          <p className="text-xl text-slate-300">
+          <p className="text-xl text-muted-foreground">
             Built with Next.js, TypeScript, and shadcn/ui
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {/* Demo Card 1 */}
-          <Card className="bg-slate-800 border-slate-700">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white">Button Components</CardTitle>
-              <CardDescription className="text-slate-400">
+              <CardTitle>Button Components</CardTitle>
+              <CardDescription>
                 Various button styles and variants
               </CardDescription>
             </CardHeader>
@@ -31,8 +30,8 @@ export default function Home() {
                 <Button>Default</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="destructive">Destructive</Button>
-                <Button variant="outline" className="border-slate-600 text-white hover:bg-slate-700">Outline</Button>
-                <Button variant="ghost" className="text-white hover:bg-slate-700">Ghost</Button>
+                <Button variant="outline">Outline</Button>
+                <Button variant="ghost">Ghost</Button>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm">Small</Button>
@@ -42,26 +41,27 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          {/* Demo Card 2 */}
-          <Card className="bg-slate-800 border-slate-700">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white">Form Elements</CardTitle>
-              <CardDescription className="text-slate-400">
+              <CardTitle>Form Elements</CardTitle>
+              <CardDescription>
                 Input fields and labels
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-white">Email</Label>
-                <Input id="email" placeholder="Enter your email" className="bg-slate-900 border-slate-700 text-white" />
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" placeholder="Enter your email" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-white">Password</Label>
-                <Input id="password" type="password" placeholder="Enter your password" className="bg-slate-900 border-slate-700 text-white" />
+                <Label htmlFor="password">Password</Label>
+                <Input id="password" type="password" placeholder="Enter your password" />
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full">Sign In</Button>
+              <Button className="w-full" asChild>
+                <Link href="/login">Sign In</Link>
+              </Button>
             </CardFooter>
           </Card>
         </div>
@@ -69,29 +69,29 @@ export default function Home() {
         <div className="mt-8 text-center space-y-4">
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/demos">
-              <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700">
+              <Button size="lg">
                 📚 查看所有 Demo
               </Button>
             </Link>
             <Link href="/demo1">
-              <Button size="lg" variant="outline" className="border-blue-600 text-blue-400 hover:bg-blue-600 hover:text-white">
+              <Button size="lg" variant="outline">
                 🎨 Demo 1：组件展示
               </Button>
             </Link>
             <Link href="/demo2">
-              <Button size="lg" variant="outline" className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white">
+              <Button size="lg" variant="outline">
                 🗄️ Demo 2：数据库集成
               </Button>
             </Link>
             <Link href="/dashboard">
-              <Button size="lg" variant="outline" className="border-orange-600 text-orange-400 hover:bg-orange-600 hover:text-white">
+              <Button size="lg" variant="outline">
                 📊 Dashboard
               </Button>
             </Link>
           </div>
-          <p className="text-slate-400 text-sm">
+          <p className="text-muted-foreground text-sm">
             Start building by editing{" "}
-            <code className="bg-slate-700 px-2 py-1 rounded text-white">app/page.tsx</code>
+            <code className="bg-muted px-2 py-1 rounded text-sm">app/page.tsx</code>
           </p>
         </div>
       </div>

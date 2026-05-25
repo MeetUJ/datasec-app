@@ -46,27 +46,26 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+    <Card className="w-full max-w-md">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl text-white">登录</CardTitle>
-        <CardDescription className="text-slate-400">
+        <CardTitle className="text-2xl">登录</CardTitle>
+        <CardDescription>
           输入您的邮箱和密码以登录账户
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-4" onSubmit={handleSubmit}>
           {error && (
-            <p className="text-sm text-red-400 rounded-md bg-red-950/50 border border-red-900 px-3 py-2">
+            <p className="text-sm text-destructive rounded-md bg-destructive/10 border border-destructive/20 px-3 py-2">
               {error}
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-white">邮箱</Label>
+            <Label htmlFor="email">邮箱</Label>
             <Input
               id="email"
               type="email"
               placeholder="name@example.com"
-              className="bg-slate-900 border-slate-700 text-white"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -75,10 +74,10 @@ export function LoginForm() {
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="text-white">密码</Label>
+              <Label htmlFor="password">密码</Label>
               <Link
                 href="/forgot-password"
-                className="text-sm text-blue-400 hover:text-blue-300"
+                className="text-sm text-primary hover:underline"
               >
                 忘记密码？
               </Link>
@@ -86,7 +85,6 @@ export function LoginForm() {
             <Input
               id="password"
               type="password"
-              className="bg-slate-900 border-slate-700 text-white"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -99,8 +97,8 @@ export function LoginForm() {
         </form>
 
         <div className="mt-6 text-center text-sm">
-          <span className="text-slate-400">还没有账户？</span>{' '}
-          <Link href="/signup" className="text-blue-400 hover:text-blue-300">
+          <span className="text-muted-foreground">还没有账户？</span>{' '}
+          <Link href="/signup" className="text-primary hover:underline">
             立即注册
           </Link>
         </div>

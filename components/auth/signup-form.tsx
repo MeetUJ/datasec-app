@@ -57,26 +57,25 @@ export function SignupForm() {
   };
 
   return (
-    <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+    <Card className="w-full max-w-md">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl text-white">创建账户</CardTitle>
-        <CardDescription className="text-slate-400">
+        <CardTitle className="text-2xl">创建账户</CardTitle>
+        <CardDescription>
           输入您的信息以注册新账户
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-4" onSubmit={handleSubmit}>
           {error && (
-            <p className="text-sm text-red-400 rounded-md bg-red-950/50 border border-red-900 px-3 py-2">
+            <p className="text-sm text-destructive rounded-md bg-destructive/10 border border-destructive/20 px-3 py-2">
               {error}
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-white">姓名</Label>
+            <Label htmlFor="name">姓名</Label>
             <Input
               id="name"
               placeholder="张三"
-              className="bg-slate-900 border-slate-700 text-white"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -84,12 +83,11 @@ export function SignupForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-white">邮箱</Label>
+            <Label htmlFor="email">邮箱</Label>
             <Input
               id="email"
               type="email"
               placeholder="name@example.com"
-              className="bg-slate-900 border-slate-700 text-white"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -97,24 +95,22 @@ export function SignupForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-white">密码</Label>
+            <Label htmlFor="password">密码</Label>
             <Input
               id="password"
               type="password"
-              className="bg-slate-900 border-slate-700 text-white"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="new-password"
             />
-            <p className="text-xs text-slate-500">密码至少需要 8 个字符</p>
+            <p className="text-xs text-muted-foreground">密码至少需要 8 个字符</p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirmPassword" className="text-white">确认密码</Label>
+            <Label htmlFor="confirmPassword">确认密码</Label>
             <Input
               id="confirmPassword"
               type="password"
-              className="bg-slate-900 border-slate-700 text-white"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
@@ -127,8 +123,8 @@ export function SignupForm() {
         </form>
 
         <div className="mt-6 text-center text-sm">
-          <span className="text-slate-400">已有账户？</span>{' '}
-          <Link href="/login" className="text-blue-400 hover:text-blue-300">
+          <span className="text-muted-foreground">已有账户？</span>{' '}
+          <Link href="/login" className="text-primary hover:underline">
             立即登录
           </Link>
         </div>

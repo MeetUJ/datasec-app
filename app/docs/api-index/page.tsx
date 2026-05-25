@@ -73,29 +73,27 @@ export default function ApiIndexPage() {
   ]
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-8">
+    <main className="min-h-screen bg-muted/30 p-8">
       <div className="max-w-6xl mx-auto">
-        {/* 页面标题 */}
         <div className="mb-12">
           <Link href="/demos">
-            <Button variant="ghost" className="text-white hover:bg-slate-700 mb-4">
+            <Button variant="ghost" className="mb-4">
               ← 返回 Demo 集合
             </Button>
           </Link>
-          <h1 className="text-4xl font-bold text-white mb-2">
+          <h1 className="text-4xl font-bold tracking-tight mb-2">
             🔌 API Routes 文档
           </h1>
-          <p className="text-xl text-slate-400">
+          <p className="text-xl text-muted-foreground">
             DataSec App 所有 API 端点完整列表
           </p>
         </div>
 
-        {/* API 路由列表 */}
         <div className="space-y-6">
           {apiRoutes.map((category, index) => (
-            <Card key={index} className="bg-slate-800 border-slate-700">
+            <Card key={index}>
               <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2">
                   <span className="text-2xl">{category.icon}</span>
                   {category.category}
                 </CardTitle>
@@ -105,28 +103,28 @@ export default function ApiIndexPage() {
                   {category.routes.map((route, routeIndex) => (
                     <div 
                       key={routeIndex}
-                      className="p-4 bg-slate-900 rounded-lg border border-slate-700 hover:border-blue-500 transition-colors"
+                      className="p-4 bg-muted/50 rounded-lg border hover:border-primary transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
                             <span className={`px-2 py-1 rounded text-xs font-mono font-semibold ${
-                              route.method === 'GET' ? 'bg-green-900/50 text-green-200' :
-                              route.method === 'POST' ? 'bg-blue-900/50 text-blue-200' :
-                              route.method === 'PUT' ? 'bg-yellow-900/50 text-yellow-200' :
-                              'bg-red-900/50 text-red-200'
+                              route.method === 'GET' ? 'bg-green-100 text-green-800' :
+                              route.method === 'POST' ? 'bg-blue-100 text-blue-800' :
+                              route.method === 'PUT' ? 'bg-amber-100 text-amber-800' :
+                              'bg-red-100 text-red-800'
                             }`}>
                               {route.method}
                             </span>
-                            <code className="text-white text-sm">{route.path}</code>
+                            <code className="text-sm">{route.path}</code>
                           </div>
-                          <p className="text-slate-400 text-sm">{route.description}</p>
+                          <p className="text-muted-foreground text-sm">{route.description}</p>
                         </div>
                         <a
                           href={route.path.replace(/\[.*?\]/g, '1')}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded text-xs text-slate-300 transition-colors"
+                          className="px-3 py-1 border rounded text-xs text-muted-foreground hover:bg-accent transition-colors"
                         >
                           测试 →
                         </a>
@@ -139,22 +137,21 @@ export default function ApiIndexPage() {
           ))}
         </div>
 
-        {/* 说明 */}
-        <Card className="mt-8 bg-slate-800 border-slate-700">
+        <Card className="mt-8">
           <CardHeader>
-            <CardTitle className="text-white">📖 使用说明</CardTitle>
+            <CardTitle>📖 使用说明</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="text-slate-300 space-y-2">
-              <p><strong>认证要求：</strong>大部分 API 需要先登录才能访问，会在请求头或 Cookie 中验证会话。</p>
-              <p><strong>权限控制：</strong>部分 API 需要特定角色（admin、security_admin）才能访问。</p>
-              <p><strong>响应格式：</strong>所有 API 返回 JSON 格式数据，包含 success、data、message 等字段。</p>
-              <p><strong>错误处理：</strong>失败时返回相应的 HTTP 状态码和错误信息。</p>
+            <div className="text-muted-foreground space-y-2">
+              <p><strong className="text-foreground">认证要求：</strong>大部分 API 需要先登录才能访问，会在请求头或 Cookie 中验证会话。</p>
+              <p><strong className="text-foreground">权限控制：</strong>部分 API 需要特定角色（admin、security_admin）才能访问。</p>
+              <p><strong className="text-foreground">响应格式：</strong>所有 API 返回 JSON 格式数据，包含 success、data、message 等字段。</p>
+              <p><strong className="text-foreground">错误处理：</strong>失败时返回相应的 HTTP 状态码和错误信息。</p>
             </div>
             
-            <div className="pt-4 border-t border-slate-700">
-              <p className="text-slate-400 text-sm">
-                💡 提示：点击"测试"按钮会在新标签页打开 API，浏览器会自动携带 Cookie 进行认证。
+            <div className="pt-4 border-t">
+              <p className="text-muted-foreground text-sm">
+                💡 提示：点击「测试」按钮会在新标签页打开 API，浏览器会自动携带 Cookie 进行认证。
               </p>
             </div>
           </CardContent>

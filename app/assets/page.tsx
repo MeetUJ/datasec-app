@@ -31,6 +31,7 @@ import {
   DialogTrigger 
 } from '@/components/ui/dialog';
 import { Search, Plus, Edit, Trash2, Eye, Download } from 'lucide-react';
+import { AppShell } from '@/components/admin/app-shell';
 
 /** Select 占位值：表示“不筛选”（不可使用空字符串） */
 const FILTER_ALL = 'all';
@@ -281,24 +282,25 @@ export default function AssetsPage() {
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">数据资产中心</h1>
+    <AppShell
+      title="数据资产中心"
+      loading={loading}
+      headerAction={
         <Button onClick={openCreateDialog}>
           <Plus className="mr-2 h-4 w-4" />
           新建资产
         </Button>
-      </div>
-
+      }
+    >
       {/* 搜索和筛选区域 */}
-      <Card className="mb-6 bg-slate-800 border-slate-700">
+      <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-white">搜索与筛选</CardTitle>
+          <CardTitle>搜索与筛选</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <div className="md:col-span-2">
-              <Label htmlFor="search" className="text-slate-300">搜索文件名</Label>
+              <Label htmlFor="search">搜索文件名</Label>
               <div className="flex mt-1">
                 <Input
                   id="search"
@@ -306,7 +308,7 @@ export default function AssetsPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="bg-slate-700 border-slate-600 text-white"
+                 
                 />
                 <Button onClick={handleSearch} className="ml-2">
                   <Search className="h-4 w-4" />
@@ -315,12 +317,12 @@ export default function AssetsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">分类</Label>
+              <Label>分类</Label>
               <Select value={categoryFilter} onValueChange={(value) => handleFilterChange('category', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择分类" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部分类</SelectItem>
                   <SelectItem value="财务">财务</SelectItem>
                   <SelectItem value="人事">人事</SelectItem>
@@ -332,12 +334,12 @@ export default function AssetsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">敏感等级</Label>
+              <Label>敏感等级</Label>
               <Select value={sensitivityFilter} onValueChange={(value) => handleFilterChange('sensitivity', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择等级" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部等级</SelectItem>
                   <SelectItem value="high">高敏感</SelectItem>
                   <SelectItem value="medium">中敏感</SelectItem>
@@ -347,12 +349,12 @@ export default function AssetsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">部门</Label>
+              <Label>部门</Label>
               <Select value={departmentFilter} onValueChange={(value) => handleFilterChange('department', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择部门" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部部门</SelectItem>
                   <SelectItem value="财务部">财务部</SelectItem>
                   <SelectItem value="人事部">人事部</SelectItem>
@@ -367,49 +369,49 @@ export default function AssetsPage() {
       </Card>
 
       {/* 资产列表 */}
-      <Card className="bg-slate-800 border-slate-700">
+      <Card>
         <CardHeader>
-          <CardTitle className="text-white">资产列表</CardTitle>
-          <CardDescription className="text-slate-400">
+          <CardTitle>资产列表</CardTitle>
+          <CardDescription className="text-muted-foreground">
             共 {pagination?.total || 0} 个资产，第 {pagination?.page || 1} / {pagination?.totalPages || 1} 页
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">加载中...</p>
+              <p className="text-muted-foreground">加载中...</p>
             </div>
           ) : assets.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">暂无资产数据</p>
+              <p className="text-muted-foreground">暂无资产数据</p>
             </div>
           ) : (
             <>
               <Table>
                 <TableHeader>
-                  <TableRow className="border-slate-700">
-                    <TableHead className="text-slate-300">文件名</TableHead>
-                    <TableHead className="text-slate-300">分类</TableHead>
-                    <TableHead className="text-slate-300">敏感等级</TableHead>
-                    <TableHead className="text-slate-300">部门</TableHead>
-                    <TableHead className="text-slate-300">大小</TableHead>
-                    <TableHead className="text-slate-300">创建时间</TableHead>
-                    <TableHead className="text-slate-300">操作</TableHead>
+                  <TableRow>
+                    <TableHead>文件名</TableHead>
+                    <TableHead>分类</TableHead>
+                    <TableHead>敏感等级</TableHead>
+                    <TableHead>部门</TableHead>
+                    <TableHead>大小</TableHead>
+                    <TableHead>创建时间</TableHead>
+                    <TableHead>操作</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {assets.map((asset) => (
-                    <TableRow key={asset.id} className="border-slate-700">
-                      <TableCell className="font-medium text-white">{asset.fileName}</TableCell>
-                      <TableCell className="text-slate-300">{asset.category}</TableCell>
+                    <TableRow key={asset.id}>
+                      <TableCell className="font-medium">{asset.fileName}</TableCell>
+                      <TableCell>{asset.category}</TableCell>
                       <TableCell>
                         <Badge variant={getSensitivityBadgeColor(asset.sensitivityLevel)}>
                           {getSensitivityLabel(asset.sensitivityLevel)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-slate-300">{asset.department}</TableCell>
-                      <TableCell className="text-slate-300">{formatFileSize(asset.fileSize)}</TableCell>
-                      <TableCell className="text-slate-300">
+                      <TableCell>{asset.department}</TableCell>
+                      <TableCell>{formatFileSize(asset.fileSize)}</TableCell>
+                      <TableCell>
                         {new Date(asset.createdAt).toLocaleDateString()}
                       </TableCell>
                       <TableCell>
@@ -440,12 +442,12 @@ export default function AssetsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     上一页
                   </Button>
                   
-                  <span className="flex items-center px-4 py-2 bg-slate-700 rounded-md text-white">
+                  <span className="flex items-center rounded-md border bg-muted px-4 py-2">
                     第 {page} / {pagination.totalPages} 页
                   </span>
                   
@@ -453,7 +455,7 @@ export default function AssetsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === pagination.totalPages}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     下一页
                   </Button>
@@ -466,42 +468,42 @@ export default function AssetsPage() {
 
       {/* 创建资产对话框 */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-        <DialogContent className="bg-slate-800 border-slate-700 text-white">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>创建新资产</DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-muted-foreground">
               填写以下信息以创建新的数据资产
             </DialogDescription>
           </DialogHeader>
           
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="fileName" className="text-right text-slate-300">
+              <Label htmlFor="fileName"className="text-right">
                 文件名
               </Label>
               <Input
                 id="fileName"
                 value={formData.fileName}
                 onChange={(e) => setFormData({...formData, fileName: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 required
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="category" className="text-right text-slate-300">
+              <Label htmlFor="category"className="text-right">
                 分类
               </Label>
               <Input
                 id="category"
                 value={formData.category}
                 onChange={(e) => setFormData({...formData, category: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="sensitivityLevel" className="text-right text-slate-300">
+              <Label htmlFor="sensitivityLevel"className="text-right">
                 敏感等级
               </Label>
               <Select 
@@ -510,10 +512,10 @@ export default function AssetsPage() {
                   setFormData({...formData, sensitivityLevel: value})
                 }
               >
-                <SelectTrigger className="col-span-3 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="col-span-3">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value="low">低敏感</SelectItem>
                   <SelectItem value="medium">中敏感</SelectItem>
                   <SelectItem value="high">高敏感</SelectItem>
@@ -522,35 +524,35 @@ export default function AssetsPage() {
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="department" className="text-right text-slate-300">
+              <Label htmlFor="department"className="text-right">
                 部门
               </Label>
               <Input
                 id="department"
                 value={formData.department}
                 onChange={(e) => setFormData({...formData, department: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="description" className="text-right text-slate-300">
+              <Label htmlFor="description"className="text-right">
                 描述
               </Label>
               <Input
                 id="description"
                 value={formData.description}
                 onChange={(e) => setFormData({...formData, description: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)} className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
               取消
             </Button>
-            <Button onClick={createAsset} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={createAsset} >
               创建
             </Button>
           </DialogFooter>
@@ -559,42 +561,42 @@ export default function AssetsPage() {
 
       {/* 编辑资产对话框 */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="bg-slate-800 border-slate-700 text-white">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>编辑资产</DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-muted-foreground">
               修改资产信息
             </DialogDescription>
           </DialogHeader>
           
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-fileName" className="text-right text-slate-300">
+              <Label htmlFor="edit-fileName"className="text-right">
                 文件名
               </Label>
               <Input
                 id="edit-fileName"
                 value={formData.fileName}
                 onChange={(e) => setFormData({...formData, fileName: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
                 required
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-category" className="text-right text-slate-300">
+              <Label htmlFor="edit-category"className="text-right">
                 分类
               </Label>
               <Input
                 id="edit-category"
                 value={formData.category}
                 onChange={(e) => setFormData({...formData, category: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-sensitivityLevel" className="text-right text-slate-300">
+              <Label htmlFor="edit-sensitivityLevel"className="text-right">
                 敏感等级
               </Label>
               <Select 
@@ -603,10 +605,10 @@ export default function AssetsPage() {
                   setFormData({...formData, sensitivityLevel: value})
                 }
               >
-                <SelectTrigger className="col-span-3 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="col-span-3">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value="low">低敏感</SelectItem>
                   <SelectItem value="medium">中敏感</SelectItem>
                   <SelectItem value="high">高敏感</SelectItem>
@@ -615,40 +617,40 @@ export default function AssetsPage() {
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-department" className="text-right text-slate-300">
+              <Label htmlFor="edit-department"className="text-right">
                 部门
               </Label>
               <Input
                 id="edit-department"
                 value={formData.department}
                 onChange={(e) => setFormData({...formData, department: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
             
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="edit-description" className="text-right text-slate-300">
+              <Label htmlFor="edit-description"className="text-right">
                 描述
               </Label>
               <Input
                 id="edit-description"
                 value={formData.description}
                 onChange={(e) => setFormData({...formData, description: e.target.value})}
-                className="col-span-3 bg-slate-700 border-slate-600 text-white"
+               className="col-span-3"
               />
             </div>
           </div>
           
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
               取消
             </Button>
-            <Button onClick={updateAsset} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={updateAsset} >
               保存
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </AppShell>
   );
 }

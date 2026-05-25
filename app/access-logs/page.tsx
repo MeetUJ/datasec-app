@@ -22,6 +22,7 @@ import {
   SelectValue 
 } from '@/components/ui/select';
 import { Download, Search, Filter } from 'lucide-react';
+import { AppShell } from '@/components/admin/app-shell';
 
 const FILTER_ALL = 'all';
 
@@ -205,24 +206,25 @@ export default function AccessLogsPage() {
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">访问行为记录</h1>
+    <AppShell
+      title="访问行为记录"
+      loading={loading}
+      headerAction={
         <Button onClick={exportToCSV}>
           <Download className="mr-2 h-4 w-4" />
-          导出CSV
+          导出 CSV
         </Button>
-      </div>
-
+      }
+    >
       {/* 搜索和筛选区域 */}
-      <Card className="mb-6 bg-slate-800 border-slate-700">
+      <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-white">搜索与筛选</CardTitle>
+          <CardTitle>搜索与筛选</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="md:col-span-2">
-              <Label htmlFor="search" className="text-slate-300">搜索用户或资产</Label>
+              <Label htmlFor="search">搜索用户或资产</Label>
               <div className="flex mt-1">
                 <Input
                   id="search"
@@ -230,7 +232,7 @@ export default function AccessLogsPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="bg-slate-700 border-slate-600 text-white"
+                 
                 />
                 <Button onClick={handleSearch} className="ml-2">
                   <Search className="h-4 w-4" />
@@ -239,12 +241,12 @@ export default function AccessLogsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">操作类型</Label>
+              <Label>操作类型</Label>
               <Select value={actionFilter} onValueChange={(value) => handleFilterChange('action', value)}>
-                <SelectTrigger className="mt-1 bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="mt-1">
                   <SelectValue placeholder="选择操作类型" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent>
                   <SelectItem value={FILTER_ALL}>全部操作</SelectItem>
                   <SelectItem value="view">查看</SelectItem>
                   <SelectItem value="download">下载</SelectItem>
@@ -257,12 +259,12 @@ export default function AccessLogsPage() {
             </div>
             
             <div>
-              <Label className="text-slate-300">资产ID</Label>
+              <Label>资产ID</Label>
               <Input
                 placeholder="输入资产ID"
                 value={assetFilter}
                 onChange={(e) => handleFilterChange('asset', e.target.value)}
-                className="mt-1 bg-slate-700 border-slate-600 text-white"
+                className="mt-1"
               />
             </div>
           </div>
@@ -270,49 +272,49 @@ export default function AccessLogsPage() {
       </Card>
 
       {/* 访问日志列表 */}
-      <Card className="bg-slate-800 border-slate-700">
+      <Card>
         <CardHeader>
-          <CardTitle className="text-white">访问日志列表</CardTitle>
-          <CardDescription className="text-slate-400">
+          <CardTitle>访问日志列表</CardTitle>
+          <CardDescription className="text-muted-foreground">
             共 {pagination?.total || 0} 条记录，第 {pagination?.page || 1} / {pagination?.totalPages || 1} 页
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">加载中...</p>
+              <p className="text-muted-foreground">加载中...</p>
             </div>
           ) : logs.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-slate-400">暂无访问日志数据</p>
+              <p className="text-muted-foreground">暂无访问日志数据</p>
             </div>
           ) : (
             <>
               <Table>
                 <TableHeader>
-                  <TableRow className="border-slate-700">
-                    <TableHead className="text-slate-300">用户ID</TableHead>
-                    <TableHead className="text-slate-300">资产</TableHead>
-                    <TableHead className="text-slate-300">操作类型</TableHead>
-                    <TableHead className="text-slate-300">IP地址</TableHead>
-                    <TableHead className="text-slate-300">时间</TableHead>
-                    <TableHead className="text-slate-300">详情</TableHead>
+                  <TableRow>
+                    <TableHead>用户ID</TableHead>
+                    <TableHead>资产</TableHead>
+                    <TableHead>操作类型</TableHead>
+                    <TableHead>IP地址</TableHead>
+                    <TableHead>时间</TableHead>
+                    <TableHead>详情</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {logs.map((log) => (
-                    <TableRow key={log.id} className="border-slate-700">
-                      <TableCell className="font-medium text-white">{log.userId}</TableCell>
-                      <TableCell className="text-slate-300">
+                    <TableRow key={log.id}>
+                      <TableCell className="font-medium">{log.userId}</TableCell>
+                      <TableCell>
                         {log.asset ? (
                           <div>
                             <div>{log.asset.fileName}</div>
-                            <div className="text-xs text-slate-500">
+                            <div className="text-xs text-muted-foreground">
                               {log.asset.category} - {log.asset.department}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-slate-500">N/A</span>
+                          <span className="text-muted-foreground">N/A</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -320,11 +322,11 @@ export default function AccessLogsPage() {
                           {getActionLabel(log.actionType)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-slate-300">{log.ipAddress || 'N/A'}</TableCell>
-                      <TableCell className="text-slate-300">
+                      <TableCell>{log.ipAddress || 'N/A'}</TableCell>
+                      <TableCell>
                         {formatDateTime(log.timestamp)}
                       </TableCell>
-                      <TableCell className="text-slate-300">
+                      <TableCell>
                         {log.userAgent ? (
                           <div className="max-w-xs truncate" title={log.userAgent}>
                             {log.userAgent}
@@ -345,12 +347,12 @@ export default function AccessLogsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     上一页
                   </Button>
                   
-                  <span className="flex items-center px-4 py-2 bg-slate-700 rounded-md text-white">
+                  <span className="flex items-center rounded-md border bg-muted px-4 py-2">
                     第 {page} / {pagination.totalPages} 页
                   </span>
                   
@@ -358,7 +360,7 @@ export default function AccessLogsPage() {
                     variant="outline"
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === pagination.totalPages}
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
+                   
                   >
                     下一页
                   </Button>
@@ -368,6 +370,6 @@ export default function AccessLogsPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </AppShell>
   );
 }
