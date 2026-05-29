@@ -35,7 +35,7 @@ const menuItems = [
   { title: '数据资产', url: '/assets', icon: Database },
   { title: '访问日志', url: '/access-logs', icon: Activity },
   { title: '安全事件', url: '/security-events', icon: Shield },
-  { title: '用户管理', url: '/dashboard/users', icon: Users },
+  { title: '用户管理', url: '/users', icon: Users },
 ];
 
 const secondaryItems = [

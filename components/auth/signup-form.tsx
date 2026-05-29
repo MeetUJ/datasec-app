@@ -12,6 +12,7 @@ import { signUp } from '@/lib/auth-client';
 export function SignupForm() {
   const router = useRouter();
   const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -21,6 +22,17 @@ export function SignupForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    // 验证 username 格式（仅限数字和英文字符）
+    if (!/^[a-zA-Z0-9]+$/.test(username)) {
+      setError('用户名只能包含数字和英文字符');
+      return;
+    }
+
+    if (username.length < 3 || username.length > 50) {
+      setError('用户名长度必须在 3-50 个字符之间');
+      return;
+    }
 
     if (password !== confirmPassword) {
       setError('两次输入的密码不一致');
@@ -81,6 +93,20 @@ export function SignupForm() {
               required
               autoComplete="name"
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="username">用户名</Label>
+            <Input
+              id="username"
+              placeholder="john123"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              pattern="[a-zA-Z0-9]+"
+              title="只能包含数字和英文字符"
+              autoComplete="username"
+            />
+            <p className="text-xs text-muted-foreground">只能包含数字和英文字符（3-50个字符）</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">邮箱</Label>

@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { username } from 'better-auth/plugins';
 import { db } from './db';
 import * as schema from './schema';
 
@@ -34,6 +35,16 @@ export const auth = betterAuth({
   // 安全配置
   trustedOrigins: [
     process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+  ],
+
+  // 启用 username 插件
+  plugins: [
+    username({
+      // username 只能包含数字和英文字符
+      validator: (username: string) => {
+        return /^[a-zA-Z0-9]+$/.test(username);
+      },
+    }),
   ],
 });
 

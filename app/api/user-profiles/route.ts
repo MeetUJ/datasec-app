@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireRole, upsertUserProfile } from '@/lib/permissions';
 import { db } from '@/lib/db';
-import { userProfiles } from '@/lib/schema';
+import { userProfiles, users } from '@/lib/schema';
 import { eq } from 'drizzle-orm';
 
 /**
@@ -12,11 +12,29 @@ export async function GET() {
     // 要求管理员权限
     await requireRole('admin');
     
+    // 查询所有用户档案
     const profiles = await db.query.userProfiles.findMany({
       orderBy: (profiles, { desc }) => [desc(profiles.createdAt)],
     });
     
-    return NextResponse.json(profiles);
+    // 关联查询用户基本信息
+    const result = await Promise.all(
+      profiles.map(async (profile) => {
+        const user = await db.query.users.findFirst({
+          where: eq(users.id, profile.userId),
+        });
+        
+        return {
+          ...profile,
+          userName: user?.name || null,
+          userEmail: user?.email || null,
+          username: user?.username || null, // 添加 username
+          userImage: user?.image || null,
+        };
+      })
+    );
+    
+    return NextResponse.json(result);
   } catch (error) {
     if (error instanceof Error) {
       if (error.message.includes('Unauthorized')) {

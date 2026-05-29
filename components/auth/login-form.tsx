@@ -14,7 +14,7 @@ export function LoginForm() {
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirect') || '/dashboard';
 
-  const [email, setEmail] = useState('');
+  const [usernameOrEmail, setUsernameOrEmail] = useState(''); // 支持 username 或邮箱
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -25,20 +25,38 @@ export function LoginForm() {
     setLoading(true);
 
     try {
-      const result = await signIn.email({
-        email,
-        password,
-        callbackURL: redirectTo,
-      });
+      // 判断输入的是邮箱还是 username
+      const isEmail = usernameOrEmail.includes('@');
+      
+      let result;
+      if (isEmail) {
+        // 使用邮箱登录
+        result = await signIn.email({
+          email: usernameOrEmail,
+          password,
+          callbackURL: redirectTo,
+        });
+      } else {
+        // 使用 username 登录
+        console.log('Attempting username login for:', usernameOrEmail);
+        result = await signIn.username({
+          username: usernameOrEmail,
+          password,
+          callbackURL: redirectTo,
+        });
+        console.log('Username login result:', result);
+      }
 
       if (result.error) {
-        setError(result.error.message || '登录失败，请检查邮箱和密码');
+        console.error('Login error details:', JSON.stringify(result.error, null, 2));
+        setError(result.error.message || '登录失败，请检查用户名/邮箱和密码');
         return;
       }
 
       router.push(redirectTo);
       router.refresh();
-    } catch {
+    } catch (err) {
+      console.error('Login exception:', err);
       setError('登录失败，请稍后重试');
     } finally {
       setLoading(false);
@@ -50,7 +68,7 @@ export function LoginForm() {
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">登录</CardTitle>
         <CardDescription>
-          输入您的邮箱和密码以登录账户
+          输入您的用户名/邮箱和密码以登录账户
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -61,15 +79,15 @@ export function LoginForm() {
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="email">邮箱</Label>
+            <Label htmlFor="usernameOrEmail">用户名或邮箱</Label>
             <Input
-              id="email"
-              type="email"
-              placeholder="name@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              id="usernameOrEmail"
+              type="text"
+              placeholder="john123 或 name@example.com"
+              value={usernameOrEmail}
+              onChange={(e) => setUsernameOrEmail(e.target.value)}
               required
-              autoComplete="email"
+              autoComplete="username"
             />
           </div>
           <div className="space-y-2">

@@ -1,4 +1,5 @@
 import { createAuthClient } from 'better-auth/react';
+import { usernameClient } from 'better-auth/client/plugins';
 
 /**
  * Better Auth 客户端实例
@@ -6,6 +7,9 @@ import { createAuthClient } from 'better-auth/react';
  */
 export const authClient = createAuthClient({
   baseURL: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+  plugins: [
+    usernameClient(),
+  ],
 });
 
 // 导出常用的钩子函数

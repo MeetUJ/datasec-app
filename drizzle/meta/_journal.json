@@ -15,6 +15,13 @@
       "when": 1779415389954,
       "tag": "0001_remarkable_old_lace",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1779697288566,
+      "tag": "0002_flawless_ultimates",
+      "breakpoints": true
     }
   ]
 }

@@ -12,6 +12,7 @@ export const users = pgTable('users', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
+  username: varchar('username', { length: 50 }).unique(), // 用户名账号，唯一
   emailVerified: boolean('email_verified').default(false),
   image: text('image'),
   createdAt: timestamp('created_at').defaultNow(),
