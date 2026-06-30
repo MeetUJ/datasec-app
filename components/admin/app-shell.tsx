@@ -53,16 +53,6 @@ interface AppShellProps {
 export function AppShell({ title, children, loading, headerAction }: AppShellProps) {
   const pathname = usePathname();
 
-  if (loading) {
-    return (
-      <SidebarProvider>
-        <div className="flex min-h-svh w-full items-center justify-center bg-background">
-          <p className="text-muted-foreground">加载中...</p>
-        </div>
-      </SidebarProvider>
-    );
-  }
-
   return (
     <SidebarProvider>
       <div className="flex min-h-svh w-full">
@@ -150,7 +140,15 @@ export function AppShell({ title, children, loading, headerAction }: AppShellPro
             </div>
           </header>
 
-          <main className="flex-1 overflow-auto bg-muted/30 p-6">{children}</main>
+          <main className="flex-1 overflow-auto bg-muted/30 p-6">
+            {loading ? (
+              <div className="flex min-h-[400px] items-center justify-center">
+                <p className="text-muted-foreground">加载中...</p>
+              </div>
+            ) : (
+              children
+            )}
+          </main>
         </div>
       </div>
     </SidebarProvider>
