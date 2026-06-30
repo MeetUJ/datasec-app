@@ -9,65 +9,53 @@ import { eq, count, desc, gte, or } from 'drizzle-orm';
  */
 export async function GET() {
   try {
-    const user = await requireAuth();
+    await requireAuth();
     
-    // 1. 核心指标统计
-    
-    // 资产总数
-    const totalAssets = await db.$count(assets);
-    
-    // 敏感数据量（高 + 中敏感）
-    const sensitiveAssets = await db.$count(
-      assets,
-      or(
-        eq(assets.sensitivityLevel, 'high'),
-        eq(assets.sensitivityLevel, 'medium')
-      )
-    );
-    
-    // 今日访问次数
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const todayAccessCount = await db.$count(accessLogs, 
-      gte(accessLogs.timestamp, today)
-    );
-    
-    // 待处置事件
-    const pendingEvents = await db.$count(securityEvents, 
-      eq(securityEvents.status, 'pending')
-    );
-    
-    // 2. 敏感等级分布
-    const sensitivityDistribution = await db.select({
-      level: assets.sensitivityLevel,
-      count: count(),
-    })
-    .from(assets)
-    .groupBy(assets.sensitivityLevel);
-    
-    // 3. 部门资产分布
-    const departmentDistribution = await db.select({
-      department: assets.department,
-      count: count(),
-    })
-    .from(assets)
-    .groupBy(assets.department)
-    .orderBy(desc(count()));
-    
-    // 4. 最新访问记录（5条）
-    const recentAccessLogs = await db.query.accessLogs.findMany({
-      orderBy: [desc(accessLogs.timestamp)],
-      limit: 5,
-      with: {
-        asset: true,
-      },
-    });
-    
-    // 5. 最新安全事件（5条）
-    const recentEvents = await db.query.securityEvents.findMany({
-      orderBy: [desc(securityEvents.createdAt)],
-      limit: 5,
-    });
+
+    const [
+      totalAssets,
+      sensitiveAssets,
+      todayAccessCount,
+      pendingEvents,
+      sensitivityDistribution,
+      departmentDistribution,
+      recentAccessLogs,
+      recentEvents,
+    ] = await Promise.all([
+      db.$count(assets),
+      db.$count(assets, or(
+        eq(assets.sensitivityLevel, 'high'),
+        eq(assets.sensitivityLevel, 'medium')
+      )),
+      db.$count(accessLogs, gte(accessLogs.timestamp, today)),
+      db.$count(securityEvents, eq(securityEvents.status, 'pending')),
+      db.select({
+        level: assets.sensitivityLevel,
+        count: count(),
+      })
+        .from(assets)
+        .groupBy(assets.sensitivityLevel),
+      db.select({
+        department: assets.department,
+        count: count(),
+      })
+        .from(assets)
+        .groupBy(assets.department)
+        .orderBy(desc(count())),
+      db.query.accessLogs.findMany({
+        orderBy: [desc(accessLogs.timestamp)],
+        limit: 5,
+        with: {
+          asset: true,
+        },
+      }),
+      db.query.securityEvents.findMany({
+        orderBy: [desc(securityEvents.createdAt)],
+        limit: 5,
+      }),
+    ]);
     
     return NextResponse.json({
       metrics: {

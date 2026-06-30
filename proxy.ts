@@ -32,7 +32,7 @@ function redirectToLogin(request: NextRequest) {
   return response;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isProtected = protectedPrefixes.some(
@@ -45,27 +45,6 @@ export async function middleware(request: NextRequest) {
 
   const sessionCookie = getSessionCookie(request);
   if (!sessionCookie) {
-    return redirectToLogin(request);
-  }
-
-  try {
-    const sessionUrl = new URL('/api/auth/get-session', request.url);
-    const sessionResponse = await fetch(sessionUrl, {
-      headers: {
-        cookie: request.headers.get('cookie') || '',
-      },
-      cache: 'no-store',
-    });
-
-    if (!sessionResponse.ok) {
-      return redirectToLogin(request);
-    }
-
-    const session = await sessionResponse.json();
-    if (!session?.user) {
-      return redirectToLogin(request);
-    }
-  } catch {
     return redirectToLogin(request);
   }
 
