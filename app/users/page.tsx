@@ -77,22 +77,22 @@ export default function UsersPage() {
 
   // 获取当前用户信息
   useEffect(() => {
-    if (session) {
-      setUserLoading(true);
-      fetch('/api/auth/me')
-        .then(res => res.json())
-        .then(data => {
-          setCurrentUser(data);
-          setUserLoading(false);
-        })
-        .catch(err => {
-          console.error('Failed to fetch current user:', err);
-          setUserLoading(false);
-        });
-    } else {
+    if (!session) {
       setUserLoading(false);
+      return;
     }
-  }, [session]);
+    setUserLoading(true);
+    fetch('/api/auth/me')
+      .then(res => res.json())
+      .then(data => {
+        setCurrentUser(data);
+        setUserLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to fetch current user:', err);
+        setUserLoading(false);
+      });
+  }, [session?.user?.id]);
 
   // 获取用户列表
   const fetchUsers = async () => {

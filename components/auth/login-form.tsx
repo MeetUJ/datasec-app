@@ -34,7 +34,6 @@ export function LoginForm() {
         result = await signIn.email({
           email: usernameOrEmail,
           password,
-          callbackURL: redirectTo,
         });
       } else {
         // 使用 username 登录
@@ -42,7 +41,6 @@ export function LoginForm() {
         result = await signIn.username({
           username: usernameOrEmail,
           password,
-          callbackURL: redirectTo,
         });
         console.log('Username login result:', result);
       }
@@ -53,8 +51,7 @@ export function LoginForm() {
         return;
       }
 
-      router.push(redirectTo);
-      router.refresh();
+      router.replace(redirectTo);
     } catch (err) {
       console.error('Login exception:', err);
       setError('登录失败，请稍后重试');

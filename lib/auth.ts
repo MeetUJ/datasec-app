@@ -4,6 +4,19 @@ import { username } from 'better-auth/plugins';
 import { db } from './db';
 import * as schema from './schema';
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.BETTER_AUTH_URL;
+const devTrustedOrigins =
+  process.env.NODE_ENV === 'production'
+    ? []
+    : [
+        'http://localhost:3000',
+        'http://localhost:3001',
+        'http://localhost:3002',
+        'http://127.0.0.1:3000',
+        'http://127.0.0.1:3001',
+        'http://127.0.0.1:3002',
+      ];
+
 /**
  * Better Auth 配置
  * 使用 Drizzle ORM 适配器连接 PostgreSQL
@@ -33,9 +46,9 @@ export const auth = betterAuth({
   },
   
   // 安全配置
-  trustedOrigins: [
-    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
-  ],
+  trustedOrigins: Array.from(
+    new Set([appUrl, ...devTrustedOrigins].filter(Boolean) as string[])
+  ),
 
   // 启用 username 插件
   plugins: [

@@ -6,9 +6,33 @@ const protectedPrefixes = [
   '/assets',
   '/access-logs',
   '/security-events',
+  '/users',
 ];
 
-export function middleware(request: NextRequest) {
+const authCookieNames = [
+  'better-auth.session_token',
+  'better-auth.session_data',
+  'better-auth.dont_remember',
+  'better-auth.account_data',
+  '__Secure-better-auth.session_token',
+  '__Secure-better-auth.session_data',
+  '__Secure-better-auth.dont_remember',
+  '__Secure-better-auth.account_data',
+];
+
+function redirectToLogin(request: NextRequest) {
+  const loginUrl = new URL('/login', request.url);
+  loginUrl.searchParams.set('redirect', request.nextUrl.pathname);
+
+  const response = NextResponse.redirect(loginUrl);
+  for (const cookieName of authCookieNames) {
+    response.cookies.delete(cookieName);
+  }
+
+  return response;
+}
+
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isProtected = protectedPrefixes.some(
@@ -21,9 +45,28 @@ export function middleware(request: NextRequest) {
 
   const sessionCookie = getSessionCookie(request);
   if (!sessionCookie) {
-    const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname);
-    return NextResponse.redirect(loginUrl);
+    return redirectToLogin(request);
+  }
+
+  try {
+    const sessionUrl = new URL('/api/auth/get-session', request.url);
+    const sessionResponse = await fetch(sessionUrl, {
+      headers: {
+        cookie: request.headers.get('cookie') || '',
+      },
+      cache: 'no-store',
+    });
+
+    if (!sessionResponse.ok) {
+      return redirectToLogin(request);
+    }
+
+    const session = await sessionResponse.json();
+    if (!session?.user) {
+      return redirectToLogin(request);
+    }
+  } catch {
+    return redirectToLogin(request);
   }
 
   return NextResponse.next();
@@ -35,5 +78,6 @@ export const config = {
     '/assets/:path*',
     '/access-logs/:path*',
     '/security-events/:path*',
+    '/users/:path*',
   ],
 };

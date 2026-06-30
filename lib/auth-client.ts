@@ -6,7 +6,6 @@ import { usernameClient } from 'better-auth/client/plugins';
  * 用于客户端组件中调用认证 API
  */
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
   plugins: [
     usernameClient(),
   ],

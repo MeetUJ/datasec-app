@@ -92,7 +92,7 @@ export default function AccessLogsPage() {
   // 初始化加载数据
   useEffect(() => {
     fetchLogs();
-  }, [page, searchTerm, actionFilter, assetFilter]);
+  }, [page, actionFilter, assetFilter]);
 
   // 处理搜索
   const handleSearch = () => {

@@ -51,7 +51,6 @@ export function SignupForm() {
         email,
         password,
         name,
-        callbackURL: '/dashboard',
       });
 
       if (result.error) {
@@ -59,8 +58,7 @@ export function SignupForm() {
         return;
       }
 
-      router.push('/dashboard');
-      router.refresh();
+      router.replace('/dashboard');
     } catch {
       setError('注册失败，请稍后重试');
     } finally {

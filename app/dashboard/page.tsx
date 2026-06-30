@@ -53,6 +53,7 @@ interface DashboardData {
 export default function DashboardPage() {
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [unauthorized, setUnauthorized] = useState(false);
 
   // 获取态势看板数据
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function DashboardPage() {
       try {
         const response = await fetch('/api/dashboard', { credentials: 'include' });
         if (response.status === 401) {
-          window.location.href = '/login?redirect=/dashboard';
+          setUnauthorized(true);
           return;
         }
         if (!response.ok) {
@@ -158,6 +159,26 @@ export default function DashboardPage() {
     };
     return labels[status] || status;
   };
+
+  if (unauthorized) {
+    return (
+      <AppShell title="仪表盘">
+        <div className="flex min-h-[400px] items-center justify-center">
+          <Card className="max-w-md">
+            <CardHeader>
+              <CardTitle>会话已过期</CardTitle>
+              <CardDescription>请重新登录后继续访问仪表盘。</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild className="w-full">
+                <Link href="/login?redirect=/dashboard">重新登录</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell title="仪表盘" loading={loading}>

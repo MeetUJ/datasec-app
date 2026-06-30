@@ -114,7 +114,7 @@ export default function AssetsPage() {
   // 初始化加载数据
   useEffect(() => {
     fetchAssets();
-  }, [page, searchTerm, categoryFilter, sensitivityFilter, departmentFilter]);
+  }, [page, categoryFilter, sensitivityFilter, departmentFilter]);
 
   // 处理搜索
   const handleSearch = () => {
